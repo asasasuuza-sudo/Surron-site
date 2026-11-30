@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surron — Официальный фан-сайт</title>
+<style>
+  :root {
+    --accent: #e8ff00;
+    --bg: #050505;
+    --text: #fff;
+    --color-lightbee: #39ff14;
+    --color-ultrabee: #ff003c;
+    --color-stormbee: #00d2ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s, transform 1s; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 6%; z-index: 100; mix-blend-mode: difference;
+  }
+  .logo { font-size: 24px; font-weight: 900; letter-spacing: 4px; }
+  .logo span { color: var(--accent); }
+  nav a { color: #fff; text-decoration: none; margin-left: 30px; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+
+  /* --- ГЛАВНЫЙ ЭКРАН --- */
+  .hero {
+    height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative; text-align: center; padding: 0 20px;
+    background: url('https://raw.githubusercontent.com/asasasuuza-sudo/Surron-site/main/IMG_3012.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(5,5,5,1) 100%); z-index: 1;
+  }
+  .hero-content { position: relative; z-index: 3; }
+  .hero h1 {
+    font-size: clamp(50px, 10vw, 130px); font-weight: 900; letter-spacing: -4px; line-height: 0.9;
+    text-transform: uppercase; margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), #39ff14); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { font-size: 18px; color: #ccc; margin-bottom: 40px; }
+  
+  .sponsor-badge {
+    display: inline-flex; align-items: center; gap: 15px; background: rgba(10,10,10,0.7);
+    border: 1px solid var(--accent); padding: 10px 25px 10px 10px; border-radius: 50px;
+  }
+  .sponsor-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+  .sponsor-text { text-align: left; }
+  .sponsor-text .label { font-size: 10px; color: #aaa; text-transform: uppercase; }
+  .sponsor-text .name { font-size: 18px; font-weight: 900; color: #fff; }
+
+  .main-content { position: relative; z-index: 10; background: var(--bg); }
+  .model-showcase { padding: 100px 0; }
+
+  /* --- БЛОКИ МОДЕЛЕЙ --- */
+  .model-block { display: flex; flex-direction: column; align-items: center; margin-bottom: 150px; padding: 0 5%; position: relative; }
+  .model-title { font-size: clamp(40px, 7vw, 90px); font-weight: 900; margin-bottom: 30px; text-align: center; line-height: 1; z-index: 2; }
+  .model-title em { font-style: normal; color: transparent; display: block; font-size: 0.5em; letter-spacing: 8px; margin-top: 15px; }
+
+  .lightbee { color: #fff; text-shadow: 0 0 20px rgba(57,255,20,0.5); }
+  .lightbee em { -webkit-text-stroke: 1px var(--color-lightbee); }
+  .ultrabee { color: #fff; text-shadow: 0 0 20px rgba(255,0,60,0.5); }
+  .ultrabee em { -webkit-text-stroke: 1px var(--color-ultrabee); }
+  .stormbee { color: #fff; text-shadow: 0 0 20px rgba(0,210,255,0.5); }
+  .stormbee em { -webkit-text-stroke: 1px var(--color-stormbee); }
+
+  .model-img-container {
+    width: 100%; max-width: 900px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8); margin-bottom: 30px; background: #000;
+  }
+  .model-img-container img { width: 100%; display: block; transition: transform 0.5s; }
+  .model-img-container:hover img { transform: scale(1.05); }
+
+  .model-stats { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+  .stat {
+    text-align: center; background: #111; padding: 15px 30px; border-radius: 12px; border: 1px solid #333; transition: 0.3s;
+  }
+  .stat:hover { border-color: var(--accent); transform: translateY(-5px); }
+  .stat .num { font-size: 28px; font-weight: 900; line-height: 1; }
+  .stat .lbl { font-size: 11px; color: #aaa; text-transform: uppercase; margin-top: 5px; }
+
+  /* --- РАССКАЗ О МОТОЦИКЛЕ (НОВЫЙ БЛОК) --- */
+  .model-description {
+    max-width: 800px; background: #111; padding: 30px; border-radius: 15px;
+    border-left: 4px solid var(--accent); line-height: 1.7; color: #ccc; font-size: 15px;
+  }
+  .model-description.lightbee { border-left-color: var(--color-lightbee); }
+  .model-description.ultrabee { border-left-color: var(--color-ultrabee); }
+  .model-description.stormbee { border-left-color: var(--color-stormbee); }
+
+  /* --- БЛОК О КОМПАНИИ --- */
+  .about-section { padding: 120px 5%; background: #080808; border-top: 1px solid #111; }
+  .about-container { max-width: 1000px; margin: 0 auto; }
+  .about-title { font-size: clamp(36px, 5vw, 60px); font-weight: 900; margin-bottom: 20px; text-align: center; text-transform: uppercase; letter-spacing: -1px; }
+  .about-title em { color: var(--accent); font-style: normal; }
+  .about-sub { text-align: center; color: #888; font-size: 18px; margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 60px; }
+  .about-card { background: #111; padding: 40px; border-radius: 20px; border: 1px solid #222; transition: 0.3s; }
+  .about-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+  .about-card h3 { font-size: 24px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .about-card p { color: #ccc; line-height: 1.7; font-size: 15px; }
+
+  .about-features { display: flex; flex-direction: column; gap: 20px; margin-top: 60px; }
+  .feature-item { display: flex; gap: 20px; align-items: flex-start; background: #0d0d0d; padding: 25px; border-radius: 15px; }
+  .feature-icon { font-size: 30px; background: #1a1a1a; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 12px; flex-shrink: 0; }
+  .feature-text h4 { font-size: 18px; margin-bottom: 5px; }
+  .feature-text p { color: #999; font-size: 14px; line-height: 1.5; }
+
+  .contact-section { padding: 100px 5%; text-align: center; background: #000; }
+  .btn { padding: 18px 60px; background: var(--accent); color: #000; font-weight: 800; font-size: 16px; text-transform: uppercase; border: none; border-radius: 50px; cursor: pointer; margin-top: 30px; }
+  .phone-display { margin-top: 25px; font-size: 28px; font-weight: 900; color: var(--accent); display: none; }
+
+  /* --- ПОДВАЛ --- */
+  footer { text-align: center; padding: 40px 20px; background: #050505; border-top: 1px solid #111; }
+  footer p { font-size: 11px; color: rgba(255, 255, 255, 0.3); letter-spacing: 1px; text-transform: uppercase; }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    header { justify-content: center; }
+    .hero h1 { font-size: 45px; }
+    .hero { background-attachment: scroll; }
+    .stat { padding: 10px 20px; }
+    .stat .num { font-size: 22px; }
+    .about-card { padding: 25px; }
+    .model-description { padding: 20px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SUR<span>RON</span></div>
+  <nav>
+    <a href="#lightbee">Light Bee</a>
+    <a href="#ultrabee">Ultra Bee</a>
+    <a href="#stormbee">Storm Bee</a>
+    <a href="#about">О компании</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="reveal">Surron<br><span>Wild.</span></h1>
+    <p class="reveal delay-1">Официальный фан-сайт. Мощность, которая впечатляет.</p>
+    <div class="sponsor-badge reveal delay-2">
+      <img src="https://raw.githubusercontent.com/asasasuuza-sudo/Surron-site/main/IMG_3012.jpg" alt="Ваня Famov" class="sponsor-img">
+      <div class="sponsor-text">
+        <div class="label">Генеральный спонсор</div>
+        <div class="name">Ваня Famov</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="main-content">
+  <!-- LIGHT BEE -->
+  <div class="model-block" id="lightbee">
+    <h2 class="model-title lightbee reveal">Light Bee X<em>Городской хищник</em></h2>
+    <div class="model-img-container reveal">
+      <img src="https://raw.githubusercontent.com/asasasuuza-sudo/Surron-site/main/IMG_3019.jpg" alt="Surron Light Bee X">
+    </div>
+    <div class="model-stats reveal">
+      <div class="stat"><div class="num" style="color:var(--color-lightbee)">10</div><div class="lbl">кВт</div></div>
+      <div class="stat"><div class="num" style="color:var(--color-lightbee)">59</div><div class="lbl">кг</div></div>
+      <div class="stat"><div class="num" style="color:var(--color-lightbee)">80</div><div class="lbl">км/ч</div></div>
+    </div>
+    <div class="model-description lightbee reveal">
+      <strong>Light Bee X</strong> — это самый популярный и легендарный байк в линейке. Весит он всего 59 кг, что делает его идеальным для города, трюков и легкого бездорожья. Благодаря съемной батарее, вы можете заряжать его где угодно, а мощный мотор выдает мгновенный крутящий момент. Идеальный выбор для тех, кто хочет почувствовать драйв без лишних сложностей.
+    </div>
+  </div>
+
+  <!-- ULTRA BEE -->
+  <div class="model-block" id="ultrabee">
+    <h2 class="model-title ultrabee reveal">Ultra Bee<em>Для бездорожья</em></h2>
+    <div class="model-img-container reveal">
+      <img src="https://raw.githubusercontent.com/asasasuuza-sudo/Surron-site/main/IMG_3021.jpg" alt="Surron Ultra Bee">
+    </div>
+    <div class="model-stats reveal">
+      <div class="stat"><div class="num" style="color:var(--color-ultrabee)">12.5</div><div class="lbl">кВт</div></div>
+      <div class="stat"><div class="num" style="color:var(--color-ultrabee)">85</div><div class="lbl">кг</div></div>
+      <div class="stat"><div class="num" style="color:var(--color-ultrabee)">95</div><div class="lbl">км/ч</div></div>
+    </div>
+    <div class="model-description ultrabee reveal">
+      <strong>Ultra Bee</strong> — это шаг вперед в мир серьезного бездорожья. У него увеличенный клиренс, улучшенная подвеска и более мощный мотор на 12.5 кВт. Этот байк создан для серьезных трейлов, прыжков и грязи. Разгон до 95 км/ч и отличная управляемость делают его фаворитом среди эндуро-райдеров.
+    </div>
+  </div>
+
+  <!-- STORM BEE -->
+  <div class="model-block" id="stormbee">
+    <h2 class="model-title stormbee reveal">Storm Bee<em>Абсолютная мощь</em></h2>
+    <div class="model-img-container reveal">
+      <img src="https://raw.githubusercontent.com/asasasuuza-sudo/Surron-site/main/IMG_3021.jpg" alt="Surron Storm Bee">
+    </div>
+    <div class="model-stats reveal">
+      <div class="stat"><div class="num" style="color:var(--color-stormbee)">22.5</div><div class="lbl">кВт</div></div>
+      <div class="stat"><div class="num" style="color:var(--color-stormbee)">132</div><div class="lbl">кг</div></div>
+      <div class="stat"><div class="num" style="color:var(--color-stormbee)">110</div><div class="lbl">км/ч</div></div>
+    </div>
+    <div class="model-description stormbee reveal">
+      <strong>Storm Bee</strong> — это флагман линейки и полноценный электрический кроссовый мотоцикл. Мощность 22.5 кВт, максимальная скорость 110 км/ч. Вес 132 кг. Здесь установлена профессиональная подвеска, усиленная рама и лучшая в линейке батарея. Этот зверь создан для жесткого эндуро, треков и адреналиновых заездов.
+    </div>
+  </div>
+
+  <!-- БЛОК О КОМПАНИИ -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <h2 class="about-title reveal">О компании <em>Surron</em></h2>
+      <p class="about-sub reveal">История бренда, который изменил представление об электрическом транспорте.</p>
+
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <h3>🏁 Рождение легенды</h3>
+          <p>Бренд Surron (Sur-Ron) был основан в 2014 году в Китае группой инженеров и энтузиастов. Их целью было создание легкого, мощного и экологичного транспорта, который не уступает по характеристикам бензиновым аналогам, но при этом остается бесшумным и простым в обслуживании.</p>
+        </div>
+        <div class="about-card reveal">
+          <h3>⚡ Технологический прорыв</h3>
+          <p>Surron стала одной из первых компаний, кто внедрил литий-ионные батареи высокой емкости в компактный формат. Инженеры разработали уникальную систему управления мотором, которая обеспечивает мгновенный крутящий момент.</p>
+        </div>
+        <div class="about-card reveal">
+          <h3>🌍 Мировое признание</h3>
+          <p>Сегодня Surron экспортируется в более чем 50 стран мира. Байки используются не только для развлечения, но и в качестве служебного транспорта. Модельный ряд постоянно расширяется.</p>
+        </div>
+      </div>
+
+      <div class="about-features">
+        <div class="feature-item reveal">
+          <div class="feature-icon">🔧</div>
+          <div class="feature-text">
+            <h4>Инновационная рама</h4>
+            <p>Легкая и прочная рама из авиационного алюминия, которая выдерживает серьезные прыжки.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🔋</div>
+          <div class="feature-text">
+            <h4>Умные батареи</h4>
+            <p>Съемные аккумуляторы с защитой от перегрева и возможностью быстрой замены.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🌿</div>
+          <div class="feature-text">
+            <h4>Экологичность</h4>
+            <p>Ноль выбросов CO2, бесшумность и отсутствие необходимости менять масло.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<section class="contact-section" id="order">
+  <h2>Связаться с нами</h2>
+  <button class="btn" onclick="showPhone()">Показать номер</button>
+  <div class="phone-display" id="phone-display">+7 980 146 97 99</div>
+</section>
+
+<footer>
+  <p>Сайт разрабатывался 3 часа на телефоне</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function showPhone() {
+    const phoneEl = document.getElementById('phone-display');
+    phoneEl.style.display = 'block';
+    navigator.clipboard.writeText('+7 980 146 97 99');
+    alert('Номер скопирован: +7 980 146 97 99');
+  }
+</script>
+
+</body>
+</html>
